@@ -10,7 +10,7 @@ import {
 const supabaseUrl=import.meta.env.VITE_SUPABASE_URL||'';
 const supabaseKey=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY||import.meta.env.VITE_SUPABASE_ANON_KEY||'';
 const supabase=supabaseUrl&&supabaseKey?createClient(supabaseUrl,supabaseKey):null;
-const CEO_BASE='https://master-ceo-dashboard.vercel.app';
+const CEO_BASE=(import.meta.env.VITE_CEO_BASE_URL || 'https://master-ceo-dashboard-staging.onrender.com').replace(/\/+$/, '');
 
 type View='home'|'launch'|'active'|'review'|'returned';
 type Membership={organization_id:string;role:string;status:string};
